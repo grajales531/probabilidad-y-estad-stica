@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadística App - Geometric Style</title>
+    
+    <!-- Google Fonts: Montserrat & Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navegación Móvil -->
+    <nav class="mobile-nav">
+        <div class="logo">GEOSTAT</div>
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#stats">Estadística</a></li>
+            <li><a href="#table">Tabla</a></li>
+            <li><a href="#charts">Gráficos</a></li>
+            <li><a href="#math">Probabilidad</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1>ANÁLISIS DE DATOS GEOMÉTRICO</h1>
+            <p>Herramienta moderna para cálculos estadísticos y probabilísticos.</p>
+            <a href="#stats" class="cta-button">COMENZAR ANÁLISIS</a>
+        </div>
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </header>
+
+    <!-- Sección 1: Datos y Estadística Descriptiva (Blanco Puro) -->
+    <section id="stats" class="section-white">
+        <div class="container">
+            <h2 class="section-title">DATOS Y ESTADÍSTICA</h2>
+            
+            <div class="input-panel">
+                <div class="control-group">
+                    <label for="dataInput">Ingrese sus datos (separados por comas):</label>
+                    <textarea id="dataInput" placeholder="Ej: 12, 15, 12, 18, 20..."></textarea>
+                    <div class="button-group">
+                        <button id="calculateBtn" class="primary-btn">CALCULAR</button>
+                        <button id="randomBtn" class="secondary-btn">GENERAR ALEATORIOS</button>
+                        <button id="clearBtn" class="danger-btn">LIMPIAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="descriptiveStats">
+                <div class="stat-card">
+                    <h3>MEDIA</h3>
+                    <span id="meanValue">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>MEDIANA</h3>
+                    <span id="medianValue">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>MODA</h3>
+                    <span id="modeValue">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>RANGO</h3>
+                    <span id="rangeValue">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>VARIANZA</h3>
+                    <span id="varianceValue">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>DESVIACIÓN</h3>
+                    <span id="stdDevValue">-</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Tabla de Frecuencias (Gris Azulado Claro #f2f2f2) -->
+    <section id="table" class="section-light-gray">
+        <div class="container">
+            <h2 class="section-title">TABLA DE FRECUENCIAS</h2>
+            <div class="table-responsive">
+                <table id="frequencyTable">
+                    <thead>
+                        <tr>
+                            <th>Clase / Valor (Xi)</th>
+                            <th>Frecuencia Absoluta (fi)</th>
+                            <th>Frecuencia Acumulada (Fi)</th>
+                            <th>Frecuencia Relativa (fr)</th>
+                            <th>Frecuencia Relativa Acum. (Fr)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filas generadas dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Gráficos (Gris Medio/Azulado #bdc3c7) -->
+    <section id="charts" class="section-medium-gray">
+        <div class="container">
+            <h2 class="section-title">VISUALIZACIÓN DE DATOS</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>HISTOGRAMA</h3>
+                    <canvas id="histogramChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>POLÍGONO DE FRECUENCIAS</h3>
+                    <canvas id="polygonChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>OJIVA</h3>
+                    <canvas id="ogiveChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>PARETO</h3>
+                    <canvas id="paretoChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Probabilidad y Combinatoria (Morado Pastel #C3B1E1) -->
+    <section id="math" class="section-purple">
+        <div class="container">
+            <h2 class="section-title">PROBABILIDAD Y COMBINATORIA</h2>
+            
+            <div class="math-modules">
+                <!-- Módulo de Conjuntos -->
+                <div class="math-card">
+                    <h3>OPERACIONES DE CONJUNTOS</h3>
+                    <div class="input-group">
+                        <label>Conjunto A (ej: 1,2,3)</label>
+                        <input type="text" id="setA" placeholder="1, 2, 3">
+                    </div>
+                    <div class="input-group">
+                        <label>Conjunto B (ej: 3,4,5)</label>
+                        <input type="text" id="setB" placeholder="3, 4, 5">
+                    </div>
+                    <button id="calcSetsBtn" class="math-btn">CALCULAR CONJUNTOS</button>
+                    <div class="results-box" id="setResults">
+                        <p>A ∪ B: <span id="unionRes">-</span></p>
+                        <p>A ∩ B: <span id="intersectionRes">-</span></p>
+                        <p>A - B: <span id="diffRes">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Módulo de Combinatoria -->
+                <div class="math-card">
+                    <h3>COMBINATORIA</h3>
+                    <div class="input-row">
+                        <div class="input-group small">
+                            <label>n (Total)</label>
+                            <input type="number" id="combN" min="0">
+                        </div>
+                        <div class="input-group small">
+                            <label>r (Selección)</label>
+                            <input type="number" id="combR" min="0">
+                        </div>
+                    </div>
+                    <button id="calcCombBtn" class="math-btn">CALCULAR</button>
+                    <div class="results-box">
+                        <p>Permutación (nPr): <span id="permRes">-</span></p>
+                        <p class="formula">n! / (n-r)!</p>
+                        <p>Combinación (nCr): <span id="combRes">-</span></p>
+                        <p class="formula">n! / (r!(n-r)!)</p>
+                    </div>
+                </div>
+
+                <!-- Módulo de Probabilidad Básica -->
+                <div class="math-card">
+                    <h3>PROBABILIDAD BÁSICA</h3>
+                    <div class="input-group">
+                        <label>Casos Favorables</label>
+                        <input type="number" id="probFav" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Casos Totales</label>
+                        <input type="number" id="probTotal" min="1">
+                    </div>
+                    <button id="calcProbBtn" class="math-btn">CALCULAR P(A)</button>
+                    <div class="results-box">
+                        <p>Probabilidad: <span id="probRes">-</span></p>
+                        <p>Porcentaje: <span id="probPercentRes">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagrama de Árbol Simple -->
+            <div class="tree-diagram-container">
+                <h3>DIAGRAMA DE ÁRBOL (Ejemplo Dinámico)</h3>
+                <div class="input-row">
+                    <button id="generateTreeBtn" class="math-btn">GENERAR ÁRBOL ALEATORIO</button>
+                </div>
+                <div id="treeCanvas" class="tree-canvas">
+                    <!-- El árbol se dibujará aquí mediante CSS/JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer (Azul Medianoche #1a2537) -->
+    <footer class="footer-section">
+        <div class="container">
+            <p>&copy; 2026 GeoStat App. Diseño Geométrico y Estadística.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/engine.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
